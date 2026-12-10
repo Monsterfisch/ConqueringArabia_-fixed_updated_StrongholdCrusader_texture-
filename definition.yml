@@ -1,10 +1,11 @@
 name: ConqueringArabia
 author: Monsterfish_
-version: 1.0.4
+version: 1.0.17
 dependencies:
   files: ^1.2.0
   framework: ">=3.0.5"
   frontend: ">=1.0.9"
+  map-weather: ^1.0.1
 tags:
 - textures
 display-name: Conquering Arabia
