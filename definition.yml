@@ -1,6 +1,6 @@
 name: ConqueringArabia
 author: Monsterfish_
-version: 1.0.17
+version: 1.0.21
 dependencies:
   files: ^1.2.0
   framework: ">=3.0.5"

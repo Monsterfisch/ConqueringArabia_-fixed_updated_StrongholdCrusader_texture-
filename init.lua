@@ -22,10 +22,10 @@ local WEATHER = {
       { name = "sand", optIn = true, share = 40, size = { 1.8, 2.6 }, speed = { 0.6, 1.2 }, alpha = 0.45,
         wind = 3, soft = 0.5, color = { 196, 166, 118 } },
       -- rain in two depths
-      { name = "rain", optIn = true, share = 60, size = { 1.4, 1.8 }, stretch = 5, speed = { 5, 6.5 },
-        alpha = 0.3, wind = 1.2, slant = 1 },
-      { name = "rain", optIn = true, share = 40, size = { 1.8, 2.4 }, stretch = 6, speed = { 7, 9 },
-        alpha = 0.4, wind = 1.4, slant = 1 },
+      { name = "rain", optIn = true, share = 60, size = { 1.4, 1.8 }, stretch = 10, speed = { 5, 6.5 },
+        alpha = 0.3, wind = 3.6, soft = 0.6, slant = 1, depth = 0.85, steady = true, color = { 150, 156, 165 } },
+      { name = "rain", optIn = true, share = 40, size = { 1.8, 2.4 }, stretch = 11, speed = { 7, 9 },
+        alpha = 0.4, wind = 4.2, soft = 0.6, slant = 1, depth = 0.85, steady = true, color = { 150, 156, 165 } },
     },
   },
   sheets = {
@@ -71,7 +71,7 @@ local WEATHER = {
   sounds = {
     { name = "sandstorm", file = { DIR .. "sounds/sandwind1.wav", DIR .. "sounds/sandwind2.wav",
       DIR .. "sounds/sandwind3.wav", DIR .. "sounds/sandwind4.wav" }, volume = 1, zoom = { 0.5, 1.5 },
-      far = 0.45 },
+      far = 1, near = 0.5 },
     { name = "rain", file = DIR .. "sounds/rain.wav", volume = 1, zoom = { 0.5, 1.5 }, far = 0.45 },
   },
   -- heat shimmer: the map wobbles in patches on hot days
@@ -103,7 +103,7 @@ local WEATHER = {
       sheets = { dust = 0.3, dustBillows = 0.3, dustWisps = 0.4, dustFine = 0.4, haze = 0.3, shadows = 0.4 },
       next = { clear = 0.35, heat = 0.1, sandstorm = 0.45, dryStorm = 0.1 } },
     -- a rare desert shower
-    { name = "rain", density = 0.45, wind = 0.8, lens = 0.3, trees = 0.3, cover = 0.6, shade = 0.45,
+    { name = "rain", density = 0.45, haze = 0.12, wind = 0.8, lens = 0.3, trees = 0.3, cover = 0.6, shade = 0.45,
       layers = { rain = 1 }, sounds = { rain = 0.7 }, dwell = { 45, 120 }, fade = { 10, 20 }, cooldown = 1200,
       sheets = { mist = 0.25, gloom = 0.15, cloudsLow = 1, cloudsHigh = 0.8 },
       next = { clear = 0.6, cloudy = 0.3, thunderstorm = 0.1 } },
@@ -121,7 +121,7 @@ local WEATHER = {
       sheets = { sandFog = 1, dustFine = 0.5, gloom = 0.8, cloudsLow = 1, cloudsHigh = 0.9 },
       next = { dusty = 0.4, clear = 0.45, sandstorm = 0.15 } },
     -- a very rare thunderstorm over the desert
-    { name = "thunderstorm", density = 0.85, speed = 1.2, wind = 1.5, lens = 0.8, trees = 1,
+    { name = "thunderstorm", density = 0.85, haze = 0.18, speed = 1.2, wind = 1.5, lens = 0.8, trees = 1,
       cover = 1, shade = 1, layers = { rain = 1 }, sounds = { rain = 1 }, gust = 1.2, turbulence = 0.3,
       dwell = { 40, 90 }, fade = { 8, 12 }, fadeOut = { 15, 25 }, cooldown = 1800, lightning = { 8, 25 },
       sheets = { gloom = 1, cloudsLow = 1, cloudsHigh = 1 },
