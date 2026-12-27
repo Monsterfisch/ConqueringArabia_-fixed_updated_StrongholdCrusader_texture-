@@ -18,3 +18,5 @@ converted to 22 kHz WAV for the game.
 | weather-sounds/fx/wind_short3.wav | "Winter Wind" by DRAGON-STUDIO, pixabay.com/sound-effects/natur-winter-wind-402331/ |
 
 All loops were made louder for this pack (to about the same loudness, soft-limited so the peaks do not clip).
+
+weather/sounds/crickets.wav, owl1.wav, owl2.wav, frogs.wav: synthesised for these packs (no recordings used), free to use.

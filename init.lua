@@ -7,10 +7,15 @@
 -- Speeds and wind are pixels per 1/60 s; dwell, fade and linger times are seconds.
 local DIR = "ucp/plugins/ConqueringArabia/weather/"
 
+-- at night (Map Weather's experimental night): buildings lit in 3D, with their own few lights where
+-- somebody is home or at work or on the walls, and the shapes of walls, goods, rocks and plants
+local NIGHT = { models = DIR .. "night/buildings.depth", sprites = DIR .. "night/small.sprites" }
+
 -- sand: thick over large dune fields, thin over water
 local SANDY = { dunes = 3, wet = 0.4, near = 4 }
 
 local WEATHER = {
+  night = NIGHT,
   particles = {
     color = { 175, 188, 205 },
     per = 160,
@@ -49,7 +54,7 @@ local WEATHER = {
     { name = "dustWisps", image = DIR .. "fog2.tga", color = { 206, 174, 124 }, alpha = 0.35, cover = 1.3,
       texel = 5, depth = 1, wind = 2.4, drift = { 0.3, 0.15 }, terrain = SANDY },
     { name = "dustFine", image = DIR .. "dust3.tga", color = { 214, 184, 136 }, alpha = 0.3, cover = 1.3,
-      texel = 2, depth = 1, wind = 4.5, drift = { 0.8, 0 }, terrain = SANDY },
+      texel = 2, depth = 1, wind = 4, drift = { 0.8, 0 }, terrain = SANDY },
     -- sandy fog driven low over the ground in a dry thunderstorm, lying in the low ground
     -- (a strong drift of its own: it never stands still, even in a lull)
     { name = "sandFog", image = DIR .. "fog2.tga", color = { 192, 158, 110 }, alpha = 0.5, texel = 4,
@@ -73,6 +78,13 @@ local WEATHER = {
       DIR .. "sounds/sandwind3.wav", DIR .. "sounds/sandwind4.wav" }, volume = 1, zoom = { 0.5, 1.5 },
       far = 1, near = 0.5 },
     { name = "rain", file = DIR .. "sounds/rain.wav", volume = 1, zoom = { 0.5, 1.5 }, far = 0.45 },
+    -- at night: crickets and now and then an owl, frogs near marsh (made for these packs, see
+    -- weather/sounds/CREDITS.md)
+    { name = "crickets", file = DIR .. "sounds/crickets.wav", volume = 0.8, time = "night", zoom = { 0.6, 2 }, far = 0.05 },
+    { name = "owl", file = { DIR .. "sounds/owl1.wav", DIR .. "sounds/owl2.wav" }, volume = 0.7, time = "night",
+      zoom = { 0.6, 2 }, far = 0.15 },
+    { name = "frogs", file = DIR .. "sounds/frogs.wav", volume = 0.8, time = "night", terrain = "marsh",
+      zoom = { 0.6, 2 }, far = 0.05 },
   },
   -- heat shimmer: the map wobbles in patches on hot days
   heat = { amount = 2, size = 24, speed = 1, fire = 1 },
@@ -85,23 +97,27 @@ local WEATHER = {
   draw = "screen", blend = "dither", timing = "game", pause = "wait", windTurn = "round", newGame = "fresh",
   states = {
     -- hot and clear: a little haze, a few high clouds and their shadows
-    { name = "clear", density = 0, wind = 0.2, heat = 0.3, dwell = { 180, 480 }, fade = { 20, 40 },
+    { name = "clear", density = 0, wind = 0.2, heat = 0.3,
+      sounds = { crickets = 1, owl = 1, frogs = 1 }, dwell = { 180, 480 }, fade = { 20, 40 },
       sheets = { haze = 0.3, shadows = 0.7, cloudsHigh = 0.15 },
       next = { mist = 0.1, heat = 0.25, cloudy = 0.1, dusty = 0.4, sandstorm = 0.15 } },
     -- morning mist over the oases and rivers
-    { name = "mist", density = 0, wind = 0.05, dwell = { 60, 150 }, fade = { 20, 40 },
+    { name = "mist", density = 0, wind = 0.05,
+      sounds = { crickets = 0.5, owl = 0.5, frogs = 0.5 }, dwell = { 60, 150 }, fade = { 20, 40 },
       sheets = { mist = 1, haze = 0.2, cloudsLow = 0.2 },
       next = { clear = 0.85, dusty = 0.15 } },
     -- a heatwave: still air under a scorching sun with no clouds, the land much brighter
-    { name = "heat", density = 0, wind = 0.05, heat = 1, dwell = { 120, 300 }, fade = { 20, 40 },
+    { name = "heat", density = 0, wind = 0.05, heat = 1,
+      sounds = { crickets = 1, owl = 1, frogs = 1 }, dwell = { 120, 300 }, fade = { 20, 40 },
       sheets = { haze = 1 },
       next = { clear = 0.5, dusty = 0.4, dryStorm = 0.1 } },
-    { name = "cloudy", density = 0, wind = 0.4, cover = 0.3, shade = 0.2, dwell = { 90, 240 }, fade = { 15, 30 },
+    { name = "cloudy", density = 0, wind = 0.4, cover = 0.3, shade = 0.2,
+      sounds = { crickets = 0.4, owl = 0.4, frogs = 0.4 }, dwell = { 90, 240 }, fade = { 15, 30 },
       sheets = { shadows = 1, haze = 0.15, cloudsLow = 0.7, cloudsHigh = 0.8 },
       next = { clear = 0.4, dusty = 0.15, rain = 0.15, sandstorm = 0.1, dryStorm = 0.2 } },
     -- a breeze with sand drifting over the ground
     { name = "dusty", density = 0.2, wind = 1.6, gust = 0.5, turbulence = 0.2, trees = 0.4, heat = 0.15,
-      layers = { sand = 1 }, sounds = { sandstorm = 0.25 }, dwell = { 90, 240 }, fade = { 10, 20 },
+      layers = { sand = 1 }, sounds = { sandstorm = 0.25, crickets = 0.4 }, dwell = { 90, 240 }, fade = { 10, 20 },
       sheets = { dust = 0.3, dustBillows = 0.3, dustWisps = 0.4, dustFine = 0.4, haze = 0.3, shadows = 0.4 },
       next = { clear = 0.35, heat = 0.1, sandstorm = 0.45, dryStorm = 0.1 } },
     -- a rare desert shower
