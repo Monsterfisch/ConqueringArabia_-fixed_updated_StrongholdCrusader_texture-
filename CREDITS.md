@@ -2,6 +2,7 @@
 
 Texture edits: Monsterfish_.
 UCP packaging and localization: Krarilotus.
+Weather sounds: Pixabay (Pixabay Content License), listed in weather/sounds/CREDITS.md.
 
 Credits go to:
 - Firefly for the original files

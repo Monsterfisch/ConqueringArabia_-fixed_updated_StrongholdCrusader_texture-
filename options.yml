@@ -1,0 +1,83 @@
+meta:
+  version: 1.0.0
+options:
+- name: weather
+  url: ConqueringArabia.weather
+  header: '{{weather}}'
+  text: '{{weather_details}}'
+  display: UCP2Switch
+  contents:
+    type: boolean
+    value: true
+- name: sandstorms
+  url: ConqueringArabia.sandstorms
+  header: '{{sandstorms}}'
+  text: '{{sandstorms_details}}'
+  display: UCP2Switch
+  contents:
+    type: boolean
+    value: true
+- name: dryStorms
+  url: ConqueringArabia.dryStorms
+  header: '{{dryStorms}}'
+  text: '{{dryStorms_details}}'
+  display: UCP2Switch
+  contents:
+    type: boolean
+    value: true
+- name: heat
+  url: ConqueringArabia.heat
+  header: '{{heat}}'
+  text: '{{heat_details}}'
+  display: UCP2Switch
+  contents:
+    type: boolean
+    value: true
+- name: mist
+  url: ConqueringArabia.mist
+  header: '{{mist}}'
+  text: '{{mist_details}}'
+  display: UCP2Switch
+  contents:
+    type: boolean
+    value: true
+- name: clouds
+  url: ConqueringArabia.clouds
+  header: '{{clouds}}'
+  text: '{{clouds_details}}'
+  display: UCP2Switch
+  contents:
+    type: boolean
+    value: true
+- name: rain
+  url: ConqueringArabia.rain
+  header: '{{rain}}'
+  text: '{{rain_details}}'
+  display: UCP2Switch
+  contents:
+    type: boolean
+    value: true
+- name: lens
+  url: ConqueringArabia.lens
+  header: '{{lens}}'
+  text: '{{lens_details}}'
+  display: UCP2Switch
+  contents:
+    type: boolean
+    value: true
+- name: sounds
+  url: ConqueringArabia.sounds
+  header: '{{sounds}}'
+  text: '{{sounds_details}}'
+  display: UCP2Switch
+  contents:
+    type: boolean
+    value: true
+- name: smoke
+  url: ConqueringArabia.smoke
+  header: '{{smoke}}'
+  text: '{{smoke_details}}'
+  display: UCP2Switch
+  contents:
+    type: boolean
+    value: true
