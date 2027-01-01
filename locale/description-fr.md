@@ -2,6 +2,10 @@
 
 Une adaptation des textures de Stronghold Crusader avec diverses corrections.
 
+**Météo :** tempêtes de sable, voile de chaleur, brume matinale, nuages et pluie rare vont et viennent d’eux-mêmes. Vous pouvez désactiver chacun d’eux dans les options de ce pack.
+
+**Nuit :** activez la nuit dans les options de Map Weather puis redémarrez le jeu.
+
 Bons sièges !
 
 Monsterfish_

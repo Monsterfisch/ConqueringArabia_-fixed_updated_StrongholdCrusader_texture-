@@ -2,6 +2,10 @@
 
 Çeşitli düzeltmeler içeren, Stronghold Crusader temelli bir doku düzenlemesi.
 
+**Hava durumu:** kum fırtınaları, sıcaklık pusu, sabah sisi, bulutlar ve nadir yağmur kendiliğinden gelip geçer. Bu paketin ayarlarından her birini kapatabilirsiniz.
+
+**Gece:** Map Weather ayarlarından geceyi açın ve oyunu yeniden başlatın.
+
 İyi kuşatmalar!
 
 Monsterfish_

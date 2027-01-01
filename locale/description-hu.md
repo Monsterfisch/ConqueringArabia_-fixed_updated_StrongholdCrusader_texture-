@@ -2,6 +2,10 @@
 
 A Stronghold Crusader textúráinak átdolgozása különféle javításokkal.
 
+**Időjárás:** homokviharok, hőpára, reggeli köd, felhők és ritka eső jönnek és mennek maguktól. A csomag beállításaiban mindegyiket külön kikapcsolhatod.
+
+**Éjszaka:** kapcsold be az éjszakát a Map Weather beállításaiban, majd indítsd újra a játékot.
+
 Jó ostromlást!
 
 Monsterfish_
