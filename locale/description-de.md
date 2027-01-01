@@ -2,6 +2,10 @@
 
 Eine Texturüberarbeitung auf Grundlage von Stronghold Crusader mit verschiedenen Korrekturen.
 
+**Wetter:** Sandstürme, Hitzeflimmern, Morgendunst, Wolken und seltener Regen kommen und gehen von selbst. Du kannst jedes davon in den Optionen dieses Pakets ausschalten.
+
+**Nacht:** Schalte Nacht in den Optionen von Map Weather ein und starte das Spiel neu.
+
 Viel Spaß beim Belagern!
 
 Monsterfish_
